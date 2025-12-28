@@ -1,0 +1,21 @@
+﻿@model ShinomontazhProfi.Models.Order
+
+<div class="card">
+    <h2>Редактирование заказа</h2>
+
+    <form method="post" class="form-grid">
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <input type="hidden" name="Date" value="@Model.Date.ToString("yyyy-MM-ddTHH:mm:ss")" />
+
+        <input name="Client" value="@Model.Client" />
+        <input name="Phone" value="@Model.Phone" />
+        <input name="Car" value="@Model.Car" />
+        <input name="Services" value="@Model.Services" />
+        <input name="Products" value="@Model.Products" />
+        <input name="Master" value="@Model.Master" />
+        <input name="Sum" value="@Model.Sum" type="number" step="0.01" />
+
+        <button class="btn-primary">Сохранить</button>
+        <a class="btn-secondary" href="/Orders">Отмена</a>
+    </form>
+</div>

@@ -1,0 +1,23 @@
+﻿<form method="get">
+    <input type="date" name="from" />
+    <input type="date" name="to" />
+    <button>Показать</button>
+</form>
+
+<table>
+    <tr><th>Клиент</th><th>Сумма</th><th>Дата</th></tr>
+
+    @foreach (var o in Model)
+    {
+        <tr>
+            <td>@o.Client</td>
+            <td>@o.Sum</td>
+            <td>@o.Date.ToShortDateString()</td>
+        </tr>
+    }
+</table>
+
+<h3>Итого: @ViewBag.Total</h3>
+
+<a href="/Orders/Index">К заказам</a> |
+<a href="/Account/Logout">Выйти</a>
