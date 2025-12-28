@@ -11,6 +11,7 @@
         <input name="Products" placeholder="Товары" />
         <input name="Master" placeholder="Мастер" />
         <input name="Sum" placeholder="Сумма" type="number" step="0.01" required />
+        <input type="datetime-local" name="Date" required />
         <button class="btn-primary">Добавить</button>
     </form>
 </div>
@@ -18,42 +19,33 @@
 <div class="card">
     <h2>Список заказов</h2>
 
-    <table>
-        <tr>
-            <th>Клиент</th>
-            <th>Телефон</th>
-            <th>Авто</th>
-            <th>Услуги</th>
-            <th>Товары</th>
-            <th>Мастер</th>
-            <th>Сумма</th>
-            <th>Дата</th>
-            <th>Действия</th>
-        </tr>
+    <!-- LIVE ПОИСК -->
+    <input id="searchInput" placeholder="Поиск по заказам..." />
 
-        @foreach (var o in Model)
-        {
-            <tr>
-                <td>@o.Client</td>
-                <td>@o.Phone</td>
-                <td>@o.Car</td>
-                <td>@o.Services</td>
-                <td>@o.Products</td>
-                <td>@o.Master</td>
-                <td>@o.Sum ₽</td>
-                <td>@o.Date.ToShortDateString()</td>
-                <td>
-                    <a class="btn-edit" href="/Orders/Edit/@o.Id">✏️</a>
-                    <a class="btn-delete"
-                       href="/Orders/Delete/@o.Id"
-                       onclick="return confirm('Удалить заказ?')">🗑</a>
-                </td>
-            </tr>
-        }
-    </table>
+    <!-- ТАБЛИЦА -->
+    <div id="ordersTable">
+        @await Html.PartialAsync("_OrdersTable", Model)
+    </div>
 </div>
 
 <div class="nav">
     <a class="btn-secondary" href="/Reports/Index">Отчетность</a>
     <a class="btn-danger" href="/Account/Logout">Выйти</a>
 </div>
+
+<script>
+    let timer;
+
+    document.getElementById("searchInput").addEventListener("input", function () {
+        clearTimeout(timer);
+        const value = this.value;
+
+        timer = setTimeout(() => {
+            fetch(`/Orders/Search?term=${encodeURIComponent(value)}`)
+                .then(r => r.text())
+                .then(html => {
+                    document.getElementById("ordersTable").innerHTML = html;
+                });
+        }, 300);
+    });
+</script>

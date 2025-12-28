@@ -1,0 +1,35 @@
+﻿@model List<ShinomontazhProfi.Models.Order>
+
+<table>
+    <tr>
+        <th>Клиент</th>
+        <th>Телефон</th>
+        <th>Авто</th>
+        <th>Услуги</th>
+        <th>Товары</th>
+        <th>Мастер</th>
+        <th>Сумма</th>
+        <th>Дата</th>
+        <th>Действия</th>
+    </tr>
+
+    @foreach (var o in Model)
+    {
+        <tr>
+            <td>@o.Client</td>
+            <td>@o.Phone</td>
+            <td>@o.Car</td>
+            <td>@o.Services</td>
+            <td>@o.Products</td>
+            <td>@o.Master</td>
+            <td>@o.Sum ₽</td>
+            <td>@o.Date.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>
+                <a class="btn-edit" href="/Orders/Edit/@o.Id">✏️</a>
+                <a class="btn-delete"
+                   href="/Orders/Delete/@o.Id"
+                   onclick="return confirm('Удалить заказ?')">🗑</a>
+            </td>
+        </tr>
+    }
+</table>
